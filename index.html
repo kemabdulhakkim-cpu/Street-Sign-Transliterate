@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Sign Transliterator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>STREET SIGN TRANSLITERATOR</h1>
+            <p>Translate street signs to your language instantly</p>
+        </header>
+
+        <div class="main-box">
+            <!-- Left Panel - Input -->
+            <div class="left-panel">
+                <div class="section-title">Input</div>
+                
+                <div class="upload-area">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                        Upload Street Sign Image
+                    </button>
+                    <div class="preview-mini" id="previewSection" style="display:none;">
+                        <img id="preview" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="divider"><span>OR</span></div>
+
+                <div class="text-input">
+                    <textarea id="manualText" placeholder="Type text manually (e.g., சென்னை, मुंबई, GIVE WAY)" rows="3"></textarea>
+                </div>
+
+                <div class="lang-selectors">
+                    <div class="lang-box">
+                        <label>From:</label>
+                        <select id="sourceLang">
+                            <option value="eng" selected>English</option>
+                            <option value="hin">Hindi</option>
+                            <option value="tam">Tamil</option>
+                            <option value="mal">Malayalam</option>
+                            <option value="tel">Telugu</option>
+                            <option value="kan">Kannada</option>
+                            <option value="ben">Bengali</option>
+                        </select>
+                    </div>
+                    <div class="lang-box">
+                        <label>To:</label>
+                        <select id="targetLang">
+                            <option value="en" selected>English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="bn">Bengali</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="translate-btn" onclick="processManualText()"> Translate Now</button>
+            </div>
+
+            <!-- Right Panel - Output -->
+            <div class="right-panel">
+                <div class="section-title">Results</div>
+                
+                <div class="loading-state" id="loading" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Processing...</p>
+                </div>
+
+                <div class="output-area" id="resultSection" style="display:none;">
+                    <div class="result-box">
+                        <h4>Original Text</h4>
+                        <p id="detectedText"></p>
+                    </div>
+                    <div class="result-box">
+                        <h4>Translated</h4>
+                        <p id="translatedText"></p>
+                    </div>
+                    <div class="result-box">
+                        <h4>Romanized</h4>
+                        <p id="transliteratedText"></p>
+                    </div>
+                </div>
+
+                <div class="placeholder-state" id="placeholder">
+                    <div class="icon"></div>
+                    <p>Upload an image or<br>type text to see results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
